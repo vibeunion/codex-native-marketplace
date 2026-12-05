@@ -1,0 +1,23 @@
+{
+  "id": "github",
+  "name": "GitHub Official MCP",
+  "name_zh": "GitHub 仓库与 PR 工具",
+  "name_en": "GitHub Official MCP",
+  "description": "Manage repositories, issues, pull requests, code search, and GitHub Actions workflows via MCP.",
+  "description_zh": "读写 GitHub 仓库、Issue、Pull Request、代码搜索与 Actions 工作流状态。",
+  "description_en": "Manage repositories, issues, pull requests, code search, and GitHub Actions workflows via MCP.",
+  "category": "Git & Issues",
+  "category_zh": "代码与协作",
+  "category_en": "Git & Issues",
+  "version": "1.0.0",
+  "author": "codex-native",
+  "repository": "https://github.com/modelcontextprotocol/servers",
+  "tags": ["github", "git", "pr", "issues"],
+  "mcp": {
+    "command": "npx",
+    "args": ["-y", "@modelcontextprotocol/server-github"],
+    "url": null,
+    "transport": "stdio",
+    "env_hints": ["GITHUB_PERSONAL_ACCESS_TOKEN"]
+  }
+}

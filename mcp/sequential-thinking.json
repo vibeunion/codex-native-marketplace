@@ -1,0 +1,23 @@
+{
+  "id": "sequential-thinking",
+  "name": "Sequential Thinking MCP",
+  "name_zh": "分步深度推理 MCP",
+  "name_en": "Sequential Thinking MCP",
+  "description": "Structured multi-step reasoning and hypothesis revision tool for complex architecture and debugging tasks.",
+  "description_zh": "提供结构化分步推理与假设修正工具，适合复杂架构设计与疑难排查。",
+  "description_en": "Structured multi-step reasoning and hypothesis revision tool for complex architecture and debugging tasks.",
+  "category": "Reasoning",
+  "category_zh": "逻辑推理",
+  "category_en": "Reasoning",
+  "version": "1.0.0",
+  "author": "codex-native",
+  "repository": "https://github.com/modelcontextprotocol/servers",
+  "tags": ["reasoning", "planning", "architecture"],
+  "mcp": {
+    "command": "npx",
+    "args": ["-y", "@modelcontextprotocol/server-sequential-thinking"],
+    "url": null,
+    "transport": "stdio",
+    "env_hints": []
+  }
+}

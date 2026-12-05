@@ -1,0 +1,23 @@
+{
+  "id": "postgres",
+  "name": "PostgreSQL Schema & Query MCP",
+  "name_zh": "PostgreSQL 数据库查询",
+  "name_en": "PostgreSQL Schema & Query MCP",
+  "description": "Inspect PostgreSQL table schemas and execute safe read-only SQL diagnostics.",
+  "description_zh": "检查 PostgreSQL 表结构、索引定义并执行只读 SQL 诊断查询。",
+  "description_en": "Inspect PostgreSQL table schemas and execute safe read-only SQL diagnostics.",
+  "category": "Database",
+  "category_zh": "数据库",
+  "category_en": "Database",
+  "version": "1.0.0",
+  "author": "codex-native",
+  "repository": "https://github.com/modelcontextprotocol/servers",
+  "tags": ["postgres", "sql", "database"],
+  "mcp": {
+    "command": "npx",
+    "args": ["-y", "@modelcontextprotocol/server-postgres", "postgresql://localhost:5432/postgres"],
+    "url": null,
+    "transport": "stdio",
+    "env_hints": ["DATABASE_URL"]
+  }
+}

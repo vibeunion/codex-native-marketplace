@@ -1,0 +1,10 @@
+{
+  "name_zh": "研发质量保障套件",
+  "name_en": "Dev Quality Pack",
+  "description_zh": "内置提交前自检与规范审查技能包，一键为团队仓库补充工程质量检查能力。",
+  "description_en": "Pre-commit quality & code review workflow skills bundle for Codex Native teams.",
+  "category_zh": "工程质量",
+  "category_en": "Engineering Quality",
+  "author": "codex-native",
+  "tags": ["quality", "pre-commit", "plugin", "team"]
+}

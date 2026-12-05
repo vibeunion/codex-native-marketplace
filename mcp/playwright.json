@@ -1,0 +1,23 @@
+{
+  "id": "playwright",
+  "name": "Playwright Browser MCP",
+  "name_zh": "Playwright 浏览器自动化",
+  "name_en": "Playwright Browser MCP",
+  "description": "Control Chromium/Firefox/WebKit browsers for end-to-end testing, DOM inspection, and visual verification.",
+  "description_zh": "控制无头或有头浏览器执行页面点击、表单填写、DOM 检查与端到端界面验证。",
+  "description_en": "Control Chromium/Firefox/WebKit browsers for end-to-end testing, DOM inspection, and visual verification.",
+  "category": "Browser",
+  "category_zh": "浏览器自动化",
+  "category_en": "Browser",
+  "version": "1.0.0",
+  "author": "codex-native",
+  "repository": "https://github.com/microsoft/playwright-mcp",
+  "tags": ["browser", "playwright", "e2e", "ui"],
+  "mcp": {
+    "command": "npx",
+    "args": ["-y", "@playwright/mcp@latest"],
+    "url": null,
+    "transport": "stdio",
+    "env_hints": []
+  }
+}

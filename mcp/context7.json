@@ -1,0 +1,23 @@
+{
+  "id": "context7",
+  "name": "Context7 Docs MCP",
+  "name_zh": "Context7 实时开发文档",
+  "name_en": "Context7 Docs MCP",
+  "description": "Fetch up-to-date, version-accurate library documentation and API examples directly into agent context.",
+  "description_zh": "实时检索第三方库与框架的最新版本官方文档和 API 代码示例，避免过时用法。",
+  "description_en": "Fetch up-to-date, version-accurate library documentation and API examples directly into agent context.",
+  "category": "Docs & Search",
+  "category_zh": "文档与搜索",
+  "category_en": "Docs & Search",
+  "version": "1.0.0",
+  "author": "codex-native",
+  "repository": "https://github.com/upstash/context7",
+  "tags": ["docs", "api", "libraries", "search"],
+  "mcp": {
+    "command": "npx",
+    "args": ["-y", "@upstash/context7-mcp@latest"],
+    "url": null,
+    "transport": "stdio",
+    "env_hints": []
+  }
+}

@@ -1,0 +1,435 @@
+{
+  "schema_version": 1,
+  "name": "Codex Native Curated Marketplace",
+  "name_zh": "Codex Native 官方精选市场",
+  "name_en": "Codex Native Curated Marketplace",
+  "description": "Curated bilingual skills, MCP presets, plugins, subagents, and prompt templates for Codex Native.",
+  "description_zh": "为 Codex Native 精选的双语技能、MCP 预设、插件、子代理与斜杠命令模板仓库。",
+  "description_en": "Curated bilingual skills, MCP presets, plugins, subagents, and prompt templates for Codex Native.",
+  "repository": "https://github.com/vibeunion/codex-native-marketplace",
+  "generated_at": "2026-12-05T13:51:56Z",
+  "items": [
+    {
+      "id": "perf-profiler",
+      "kind": "agent",
+      "name": "perf-profiler",
+      "name_zh": "性能剖析专家",
+      "name_en": "Performance Profiler",
+      "description": "Analyze latency hotspots, memory churn, N+1 queries, and blocking async paths across services and UI code.",
+      "description_zh": "分析响应延迟热点、内存抖动、N+1 查询与异步阻塞路径，给出可量化优化方案。",
+      "description_en": "Analyze latency hotspots, memory churn, N+1 queries, and blocking async paths across services and UI code.",
+      "category": "Performance",
+      "category_zh": "性能优化",
+      "category_en": "Performance",
+      "version": "1.0.0",
+      "author": "codex-native",
+      "path": "agents/perf-profiler.md",
+      "repository": null,
+      "tags": [
+        "performance",
+        "profiling",
+        "latency"
+      ],
+      "mcp": null
+    },
+    {
+      "id": "security-auditor",
+      "kind": "agent",
+      "name": "security-auditor",
+      "name_zh": "安全审计专家",
+      "name_en": "Security Auditor",
+      "description": "Read-only security reviewer checking auth boundaries, secret handling, injection paths, and unsafe defaults.",
+      "description_zh": "只读安全审计子代理，重点排查权限边界、密钥泄露风险、注入路径与不安全默认配置。",
+      "description_en": "Read-only security reviewer checking auth boundaries, secret handling, injection paths, and unsafe defaults.",
+      "category": "Security",
+      "category_zh": "安全合规",
+      "category_en": "Security",
+      "version": "1.0.0",
+      "author": "codex-native",
+      "path": "agents/security-auditor.md",
+      "repository": null,
+      "tags": [
+        "security",
+        "audit",
+        "review"
+      ],
+      "mcp": null
+    },
+    {
+      "id": "tech-writer",
+      "kind": "agent",
+      "name": "tech-writer",
+      "name_zh": "技术文档助手",
+      "name_en": "Technical Writer",
+      "description": "Draft accurate bilingual READMEs, API guides, architecture overviews, and migration notes grounded in the codebase.",
+      "description_zh": "基于真实代码结构编写准确的中英文 README、API 指南、架构说明与迁移文档。",
+      "description_en": "Draft accurate bilingual READMEs, API guides, architecture overviews, and migration notes grounded in the codebase.",
+      "category": "Documentation",
+      "category_zh": "文档编写",
+      "category_en": "Documentation",
+      "version": "1.0.0",
+      "author": "codex-native",
+      "path": "agents/tech-writer.md",
+      "repository": null,
+      "tags": [
+        "docs",
+        "bilingual",
+        "readme"
+      ],
+      "mcp": null
+    },
+    {
+      "id": "context7",
+      "kind": "mcp",
+      "name": "Context7 Docs MCP",
+      "name_zh": "Context7 实时开发文档",
+      "name_en": "Context7 Docs MCP",
+      "description": "Fetch up-to-date, version-accurate library documentation and API examples directly into agent context.",
+      "description_zh": "实时检索第三方库与框架的最新版本官方文档和 API 代码示例，避免过时用法。",
+      "description_en": "Fetch up-to-date, version-accurate library documentation and API examples directly into agent context.",
+      "category": "Docs & Search",
+      "category_zh": "文档与搜索",
+      "category_en": "Docs & Search",
+      "version": "1.0.0",
+      "author": "codex-native",
+      "path": "mcp/context7.json",
+      "repository": "https://github.com/upstash/context7",
+      "tags": [
+        "docs",
+        "api",
+        "libraries",
+        "search"
+      ],
+      "mcp": {
+        "command": "npx",
+        "args": [
+          "-y",
+          "@upstash/context7-mcp@latest"
+        ],
+        "url": null,
+        "transport": "stdio",
+        "env_hints": []
+      }
+    },
+    {
+      "id": "github",
+      "kind": "mcp",
+      "name": "GitHub Official MCP",
+      "name_zh": "GitHub 仓库与 PR 工具",
+      "name_en": "GitHub Official MCP",
+      "description": "Manage repositories, issues, pull requests, code search, and GitHub Actions workflows via MCP.",
+      "description_zh": "读写 GitHub 仓库、Issue、Pull Request、代码搜索与 Actions 工作流状态。",
+      "description_en": "Manage repositories, issues, pull requests, code search, and GitHub Actions workflows via MCP.",
+      "category": "Git & Issues",
+      "category_zh": "代码与协作",
+      "category_en": "Git & Issues",
+      "version": "1.0.0",
+      "author": "codex-native",
+      "path": "mcp/github.json",
+      "repository": "https://github.com/modelcontextprotocol/servers",
+      "tags": [
+        "github",
+        "git",
+        "pr",
+        "issues"
+      ],
+      "mcp": {
+        "command": "npx",
+        "args": [
+          "-y",
+          "@modelcontextprotocol/server-github"
+        ],
+        "url": null,
+        "transport": "stdio",
+        "env_hints": [
+          "GITHUB_PERSONAL_ACCESS_TOKEN"
+        ]
+      }
+    },
+    {
+      "id": "playwright",
+      "kind": "mcp",
+      "name": "Playwright Browser MCP",
+      "name_zh": "Playwright 浏览器自动化",
+      "name_en": "Playwright Browser MCP",
+      "description": "Control Chromium/Firefox/WebKit browsers for end-to-end testing, DOM inspection, and visual verification.",
+      "description_zh": "控制无头或有头浏览器执行页面点击、表单填写、DOM 检查与端到端界面验证。",
+      "description_en": "Control Chromium/Firefox/WebKit browsers for end-to-end testing, DOM inspection, and visual verification.",
+      "category": "Browser",
+      "category_zh": "浏览器自动化",
+      "category_en": "Browser",
+      "version": "1.0.0",
+      "author": "codex-native",
+      "path": "mcp/playwright.json",
+      "repository": "https://github.com/microsoft/playwright-mcp",
+      "tags": [
+        "browser",
+        "playwright",
+        "e2e",
+        "ui"
+      ],
+      "mcp": {
+        "command": "npx",
+        "args": [
+          "-y",
+          "@playwright/mcp@latest"
+        ],
+        "url": null,
+        "transport": "stdio",
+        "env_hints": []
+      }
+    },
+    {
+      "id": "postgres",
+      "kind": "mcp",
+      "name": "PostgreSQL Schema & Query MCP",
+      "name_zh": "PostgreSQL 数据库查询",
+      "name_en": "PostgreSQL Schema & Query MCP",
+      "description": "Inspect PostgreSQL table schemas and execute safe read-only SQL diagnostics.",
+      "description_zh": "检查 PostgreSQL 表结构、索引定义并执行只读 SQL 诊断查询。",
+      "description_en": "Inspect PostgreSQL table schemas and execute safe read-only SQL diagnostics.",
+      "category": "Database",
+      "category_zh": "数据库",
+      "category_en": "Database",
+      "version": "1.0.0",
+      "author": "codex-native",
+      "path": "mcp/postgres.json",
+      "repository": "https://github.com/modelcontextprotocol/servers",
+      "tags": [
+        "postgres",
+        "sql",
+        "database"
+      ],
+      "mcp": {
+        "command": "npx",
+        "args": [
+          "-y",
+          "@modelcontextprotocol/server-postgres",
+          "postgresql://localhost:5432/postgres"
+        ],
+        "url": null,
+        "transport": "stdio",
+        "env_hints": [
+          "DATABASE_URL"
+        ]
+      }
+    },
+    {
+      "id": "sequential-thinking",
+      "kind": "mcp",
+      "name": "Sequential Thinking MCP",
+      "name_zh": "分步深度推理 MCP",
+      "name_en": "Sequential Thinking MCP",
+      "description": "Structured multi-step reasoning and hypothesis revision tool for complex architecture and debugging tasks.",
+      "description_zh": "提供结构化分步推理与假设修正工具，适合复杂架构设计与疑难排查。",
+      "description_en": "Structured multi-step reasoning and hypothesis revision tool for complex architecture and debugging tasks.",
+      "category": "Reasoning",
+      "category_zh": "逻辑推理",
+      "category_en": "Reasoning",
+      "version": "1.0.0",
+      "author": "codex-native",
+      "path": "mcp/sequential-thinking.json",
+      "repository": "https://github.com/modelcontextprotocol/servers",
+      "tags": [
+        "reasoning",
+        "planning",
+        "architecture"
+      ],
+      "mcp": {
+        "command": "npx",
+        "args": [
+          "-y",
+          "@modelcontextprotocol/server-sequential-thinking"
+        ],
+        "url": null,
+        "transport": "stdio",
+        "env_hints": []
+      }
+    },
+    {
+      "id": "dev-quality-pack",
+      "kind": "plugin",
+      "name": "dev-quality-pack",
+      "name_zh": "研发质量保障套件",
+      "name_en": "Dev Quality Pack",
+      "description": "Pre-commit quality & code review workflow skills bundle for Codex Native teams.",
+      "description_zh": "内置提交前自检与规范审查技能包，一键为团队仓库补充工程质量检查能力。",
+      "description_en": "Pre-commit quality & code review workflow skills bundle for Codex Native teams.",
+      "category": "Engineering Quality",
+      "category_zh": "工程质量",
+      "category_en": "Engineering Quality",
+      "version": "1.0.0",
+      "author": "codex-native",
+      "path": "plugins/dev-quality-pack/.codex-plugin/plugin.json",
+      "repository": null,
+      "tags": [
+        "quality",
+        "pre-commit",
+        "plugin",
+        "team"
+      ],
+      "mcp": null
+    },
+    {
+      "id": "bug-triage",
+      "kind": "prompt",
+      "name": "bug-triage",
+      "name_zh": "缺陷根因排查",
+      "name_en": "Bug Triage",
+      "description": "Reproduce an error or failing test, isolate the root cause with minimal hypotheses, and propose a verified fix.",
+      "description_zh": "复现报错或失败用例，通过最小假设定位根因并提出经过验证的修复方案。",
+      "description_en": "Reproduce an error or failing test, isolate the root cause with minimal hypotheses, and propose a verified fix.",
+      "category": "Debugging",
+      "category_zh": "调试排查",
+      "category_en": "Debugging",
+      "version": "1.0.0",
+      "author": "codex-native",
+      "path": "prompts/bug-triage.md",
+      "repository": null,
+      "tags": [
+        "debugging",
+        "triage",
+        "root-cause"
+      ],
+      "mcp": null
+    },
+    {
+      "id": "pr-summary",
+      "kind": "prompt",
+      "name": "pr-summary",
+      "name_zh": "PR 变更总结",
+      "name_en": "PR Summary",
+      "description": "Generate a concise Pull Request summary covering motivation, key file changes, risk areas, and verification results.",
+      "description_zh": "根据当前分支 diff 自动生成包含改动动机、核心文件、风险评估与验证结果的 PR 描述。",
+      "description_en": "Generate a concise Pull Request summary covering motivation, key file changes, risk areas, and verification results.",
+      "category": "Git & Review",
+      "category_zh": "Git 与协作",
+      "category_en": "Git & Review",
+      "version": "1.0.0",
+      "author": "codex-native",
+      "path": "prompts/pr-summary.md",
+      "repository": null,
+      "tags": [
+        "pr",
+        "git",
+        "summary"
+      ],
+      "mcp": null
+    },
+    {
+      "id": "refactor-plan",
+      "kind": "prompt",
+      "name": "refactor-plan",
+      "name_zh": "安全重构方案",
+      "name_en": "Safe Refactor Plan",
+      "description": "Design an incremental, behavior-preserving refactoring roadmap with clear boundaries and verification gates.",
+      "description_zh": "为目标模块设计渐进式、保持外部行为不变的重构路线图，并明确边界与回归验证关卡。",
+      "description_en": "Design an incremental, behavior-preserving refactoring roadmap with clear boundaries and verification gates.",
+      "category": "Architecture",
+      "category_zh": "架构重构",
+      "category_en": "Architecture",
+      "version": "1.0.0",
+      "author": "codex-native",
+      "path": "prompts/refactor-plan.md",
+      "repository": null,
+      "tags": [
+        "refactor",
+        "architecture",
+        "planning"
+      ],
+      "mcp": null
+    },
+    {
+      "id": "code-review-checklist",
+      "kind": "skill",
+      "name": "code-review-checklist",
+      "name_zh": "代码审查清单",
+      "name_en": "Code Review Checklist",
+      "description": "Structured diff review covering correctness, edge cases, concurrency safety, error handling, and test coverage.",
+      "description_zh": "结构化审查代码变更，覆盖逻辑正确性、边界条件、并发安全、错误处理与测试覆盖率。",
+      "description_en": "Structured diff review covering correctness, edge cases, concurrency safety, error handling, and test coverage.",
+      "category": "Engineering Quality",
+      "category_zh": "工程质量",
+      "category_en": "Engineering Quality",
+      "version": "1.0.0",
+      "author": "codex-native",
+      "path": "skills/code-review-checklist/SKILL.md",
+      "repository": null,
+      "tags": [
+        "review",
+        "quality",
+        "diff"
+      ],
+      "mcp": null
+    },
+    {
+      "id": "release-changelog",
+      "kind": "skill",
+      "name": "release-changelog",
+      "name_zh": "发版变更日志生成",
+      "name_en": "Release Changelog",
+      "description": "Summarize commits and PR diffs into clean bilingual release notes grouped by features, fixes, and breaking changes.",
+      "description_zh": "将提交记录与 PR 变更整理为结构清晰的中英文发版说明（新特性、缺陷修复、破坏性变更）。",
+      "description_en": "Summarize commits and PR diffs into clean bilingual release notes grouped by features, fixes, and breaking changes.",
+      "category": "Release & Docs",
+      "category_zh": "发布与文档",
+      "category_en": "Release & Docs",
+      "version": "1.0.0",
+      "author": "codex-native",
+      "path": "skills/release-changelog/SKILL.md",
+      "repository": null,
+      "tags": [
+        "changelog",
+        "release",
+        "git"
+      ],
+      "mcp": null
+    },
+    {
+      "id": "rust-perf-audit",
+      "kind": "skill",
+      "name": "rust-perf-audit",
+      "name_zh": "Rust 性能审计",
+      "name_en": "Rust Perf Audit",
+      "description": "Audit Rust hot paths for unnecessary allocations, lock contention, blocking I/O in async code, and redundant clones.",
+      "description_zh": "审计 Rust 热点路径中的多余内存分配、锁竞争、异步阻塞 I/O 与冗余克隆。",
+      "description_en": "Audit Rust hot paths for unnecessary allocations, lock contention, blocking I/O in async code, and redundant clones.",
+      "category": "Performance",
+      "category_zh": "性能优化",
+      "category_en": "Performance",
+      "version": "1.0.0",
+      "author": "codex-native",
+      "path": "skills/rust-perf-audit/SKILL.md",
+      "repository": null,
+      "tags": [
+        "rust",
+        "performance",
+        "profiling"
+      ],
+      "mcp": null
+    },
+    {
+      "id": "ui-accessibility-audit",
+      "kind": "skill",
+      "name": "ui-accessibility-audit",
+      "name_zh": "界面可访问性与文案审计",
+      "name_en": "UI Accessibility & Copy Audit",
+      "description": "Review desktop/web UI layouts for keyboard focus, contrast, truncating overflow, and consistent i18n localization.",
+      "description_zh": "审查桌面端与 Web 界面的键盘焦点、对比度、文本截断溢出及多语言 i18n 一致性。",
+      "description_en": "Review desktop/web UI layouts for keyboard focus, contrast, truncating overflow, and consistent i18n localization.",
+      "category": "UI & Design",
+      "category_zh": "界面与设计",
+      "category_en": "UI & Design",
+      "version": "1.0.0",
+      "author": "codex-native",
+      "path": "skills/ui-accessibility-audit/SKILL.md",
+      "repository": null,
+      "tags": [
+        "ui",
+        "accessibility",
+        "i18n"
+      ],
+      "mcp": null
+    }
+  ]
+}

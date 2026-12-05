@@ -1,0 +1,6 @@
+{
+  "name": "dev-quality-pack",
+  "version": "1.0.0",
+  "description": "Pre-commit quality & code review workflow skills bundle for Codex Native teams.",
+  "skills": "skills"
+}

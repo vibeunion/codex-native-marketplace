@@ -1,0 +1,25 @@
+name: Validate Marketplace Index
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Rust toolchain
+        uses: dtolnay/rust-toolchain@stable
+
+      - name: Cache Cargo dependencies
+        uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: tools/build-index
+
+      - name: Validate marketplace entries and index sync
+        run: cargo run --manifest-path tools/build-index/Cargo.toml -- --check
