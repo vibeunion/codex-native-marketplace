@@ -1,0 +1,22 @@
+{
+  "name": "openxml-word",
+  "version": "1.0.0",
+  "description": "Zero-dependency .NET 10 NativeAOT OpenXML engine for publication-grade Word (.docx) generation, corporate template filling, sanitization, and ECMA-376 validation.",
+  "homepage": "https://github.com/vibeunion/codex-native-marketplace",
+  "repository": "https://github.com/vibeunion/codex-native-marketplace",
+  "keywords": ["openxml", "word", "docx", "dotnet-native", "aot", "office", "mcp"],
+  "skills": "./skills",
+  "mcpServers": "./.mcp.json",
+  "interface": {
+    "displayName": ".NET Native OpenXML Word Engine",
+    "shortDescription": "Publication-grade Word (.docx) layout, template filling & ECMA-376 validation via .NET 10 NativeAOT",
+    "longDescription": "Optional .NET 10 NativeAOT OpenXML plugin providing MCP tools and expert排版 guidelines for generating executive reports, formal government/legal documents, academic three-line tables, cover pages, auto-updating Table of Contents, running headers/footers with live page numbers, template filling, and document sanitization without requiring a local .NET runtime.",
+    "developerName": "VibeUnion",
+    "category": "Office & Documents",
+    "brandColor": "#1B365D",
+    "defaultPrompt": [
+      "使用 OpenXML 插件生成一份带封面、自动目录、KPI 卡片与斑马纹表格的架构评审报告 .docx",
+      "使用三线表学术主题（academic-clean）生成一份白皮书 Word 文档并通过 ECMA-376 校验"
+    ]
+  }
+}

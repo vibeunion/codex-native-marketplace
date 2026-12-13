@@ -1,3 +1,7 @@
 target/
 tools/build-index/target/
+tools/cnx-openxml/bin/
+tools/cnx-openxml/obj/
+dist/
+artifacts/
 .DS_Store

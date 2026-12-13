@@ -11,9 +11,11 @@ Official / curated bilingual marketplace template repository for **Codex Native*
 codex-native-marketplace/
 ├── marketplace.json                  # 自动生成的索引文件 / Auto-generated registry index
 ├── tools/
-│   └── build-index/                  # 纯 Rust 索引构建与校验工具 / Pure Rust index builder & validator (no Python/Node)
+│   ├── build-index/                  # 纯 Rust 索引构建与校验工具 / Pure Rust index builder & validator (no Python/Node)
+│   └── cnx-openxml/                  # .NET 10 NativeAOT 出版级 OpenXML Word/Office 引擎与 MCP 源码
 ├── .github/workflows/
-│   └── validate.yml                  # PR / Push 自动校验 / CI validation workflow
+│   ├── validate.yml                  # PR / Push 自动校验 / CI validation workflow
+│   └── release-openxml.yml           # 多平台零依赖 NativeAOT 二进制构建与 GitHub Release 发布
 ├── skills/                           # 技能模板 / Bilingual Skills
 │   └── <id>/SKILL.md
 ├── mcp/                              # MCP 预设模板 / MCP Server Templates
@@ -22,11 +24,9 @@ codex-native-marketplace/
 │   └── <id>.md
 ├── prompts/                          # 斜杠命令模板 / Slash Command Prompts
 │   └── <id>.md
-└── plugins/                          # Codex 插件包 / Codex Plugin Packs
-    └── <id>/
-        ├── .codex-plugin/plugin.json
-        ├── marketplace_meta.json     # 市场展示用双语元数据 / Bilingual catalog metadata
-        └── skills/...
+└── plugins/                          # Codex 可选插件包 / Optional Codex Plugin Packs
+    ├── dev-quality-pack/
+    └── openxml-word/                 # .NET Native OpenXML Word 出版级排版可选插件 (MCP + Skill)
 ```
 
 ## 快速推送到 GitHub / Quick Setup
