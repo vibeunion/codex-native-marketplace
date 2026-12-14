@@ -1,7 +1,7 @@
 #!/usr/bin/env sh
 set -eu
 
-VERSION="1.0.1"
+VERSION="1.0.2"
 TAG="openxml-v${VERSION}"
 REPO="${CNX_OPENXML_REPO:-vibeunion/codex-native-marketplace}"
 

@@ -193,7 +193,7 @@ internal sealed partial class SpecJsonContext : JsonSerializerContext
 
 internal static partial class Program
 {
-    public const string VersionString = "1.0.1";
+    public const string VersionString = "1.0.2";
 
     private const string UsageText =
         "usage: cnx-openxml <mcp | export-docx --spec PATH --output PATH | fill --input PATH --spec PATH --output PATH | validate --input PATH | sanitize --input PATH --output PATH [--spec PATH] | extract --input PATH [--max-chars N] | export-xlsx --spec PATH --output PATH>";

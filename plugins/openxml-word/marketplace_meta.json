@@ -5,7 +5,7 @@
   "description_en": "Optional .NET 10 NativeAOT OpenXML plugin: zero-runtime publication-grade Word (.docx) generation (themes, cover page, auto TOC, live page numbers, zebra/three-line/merged tables, callouts, images), template filling, sanitization, and ECMA-376 validation.",
   "category_zh": "文档与办公",
   "category_en": "Office & Documents",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "author": "vibeunion",
   "tags": ["openxml", "word", "docx", "dotnet-native", "office", "mcp", "plugin"]
 }

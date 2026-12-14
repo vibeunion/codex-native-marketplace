@@ -7,9 +7,9 @@ on:
   workflow_dispatch:
     inputs:
       tag:
-        description: "Release tag to publish (e.g. openxml-v1.0.1)"
+        description: "Release tag to publish (e.g. openxml-v1.0.2)"
         required: false
-        default: "openxml-v1.0.1"
+        default: "openxml-v1.0.2"
 
 permissions:
   contents: write
@@ -112,18 +112,23 @@ jobs:
           sha256sum cnx-openxml-* | sort -k2 > SHA256SUMS
           cat SHA256SUMS
 
-      - name: Publish GitHub Release
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - name: Determine release tag
+        id: meta
+        shell: bash
         run: |
           TAG="${GITHUB_REF_NAME}"
           if [[ "${TAG}" != openxml-v* ]]; then
-            TAG="${{ inputs.tag || 'openxml-v1.0.1' }}"
+            TAG="${{ inputs.tag || 'openxml-v1.0.2' }}"
           fi
-          if gh release view "${TAG}" >/dev/null 2>&1; then
-            gh release upload "${TAG}" release-assets/* --clobber
-          else
-            gh release create "${TAG}" release-assets/* \
-              --title ".NET NativeAOT OpenXML Word Engine (${TAG})" \
-              --notes "Zero-dependency .NET 10 NativeAOT OpenXML Word (.docx) & Office MCP/CLI binaries for **Codex Native Marketplace** (\`openxml-word\` optional plugin)."
-          fi
+          echo "tag=${TAG}" >> "${GITHUB_OUTPUT}"
+
+      - name: Publish GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ steps.meta.outputs.tag }}
+          name: ".NET NativeAOT OpenXML Word Engine (${{ steps.meta.outputs.tag }})"
+          body: "Zero-dependency .NET 10 NativeAOT OpenXML Word (.docx) & Office MCP/CLI binaries for **Codex Native Marketplace** (`openxml-word` optional plugin)."
+          fail_on_unmatched_files: true
+          files: |
+            release-assets/cnx-openxml-*
+            release-assets/SHA256SUMS
