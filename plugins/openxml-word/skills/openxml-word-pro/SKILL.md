@@ -8,7 +8,7 @@ description_en: Author executive reports, formal government/legal documents, tec
 category: Office & Documents
 category_zh: 文档与办公
 category_en: Office & Documents
-version: 1.0.0
+version: 1.0.1
 author: vibeunion
 tags: [openxml, word, docx, office, typography]
 ---

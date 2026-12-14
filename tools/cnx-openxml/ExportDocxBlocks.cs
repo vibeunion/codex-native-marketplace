@@ -280,16 +280,20 @@ internal static partial class DocxExporter
                 new Word.InsideHorizontalBorder { Val = Word.BorderValues.Single, Color = ctx.Theme.BorderColor, Size = 4U },
                 new Word.InsideVerticalBorder { Val = Word.BorderValues.Single, Color = ctx.Theme.BorderColor, Size = 4U });
 
-        var tblPr = new Word.TableProperties(
-            new Word.TableWidth { Width = ctx.ContentWidthTwips.ToString(CultureInfo.InvariantCulture), Type = Word.TableWidthUnitValues.Dxa },
-            new Word.TableJustification { Val = Word.TableRowAlignmentValues.Center },
-            tblBorders,
-            new Word.TableCellMarginDefault(
-                new Word.TopMargin { Width = "110", Type = Word.TableWidthUnitValues.Dxa },
-                new Word.TableCellLeftMargin { Width = 140, Type = Word.TableWidthValues.Dxa },
-                new Word.BottomMargin { Width = "110", Type = Word.TableWidthUnitValues.Dxa },
-                new Word.TableCellRightMargin { Width = 140, Type = Word.TableWidthValues.Dxa }),
-            new Word.TableLayout { Type = Word.TableLayoutValues.Fixed });
+        var tblPr = new Word.TableProperties
+        {
+            TableWidth = new Word.TableWidth { Width = ctx.ContentWidthTwips.ToString(CultureInfo.InvariantCulture), Type = Word.TableWidthUnitValues.Dxa },
+            TableJustification = new Word.TableJustification { Val = Word.TableRowAlignmentValues.Center },
+            TableBorders = tblBorders,
+            TableLayout = new Word.TableLayout { Type = Word.TableLayoutValues.Fixed },
+            TableCellMarginDefault = new Word.TableCellMarginDefault
+            {
+                TopMargin = new Word.TopMargin { Width = "110", Type = Word.TableWidthUnitValues.Dxa },
+                TableCellLeftMargin = new Word.TableCellLeftMargin { Width = 140, Type = Word.TableWidthValues.Dxa },
+                BottomMargin = new Word.BottomMargin { Width = "110", Type = Word.TableWidthUnitValues.Dxa },
+                TableCellRightMargin = new Word.TableCellRightMargin { Width = 140, Type = Word.TableWidthValues.Dxa },
+            },
+        };
 
         var grid = new Word.TableGrid(
             colWidths.Select(w => new Word.GridColumn { Width = w.ToString(CultureInfo.InvariantCulture) }));
@@ -477,21 +481,25 @@ internal static partial class DocxExporter
         var keyWidth = Math.Max(1600, (int)Math.Round(contentWidthTwips * 0.28));
         var valWidth = Math.Max(2000, contentWidthTwips - keyWidth);
 
-        var tblPr = new Word.TableProperties(
-            new Word.TableWidth { Width = contentWidthTwips.ToString(CultureInfo.InvariantCulture), Type = Word.TableWidthUnitValues.Dxa },
-            new Word.TableBorders(
+        var tblPr = new Word.TableProperties
+        {
+            TableWidth = new Word.TableWidth { Width = contentWidthTwips.ToString(CultureInfo.InvariantCulture), Type = Word.TableWidthUnitValues.Dxa },
+            TableBorders = new Word.TableBorders(
                 new Word.TopBorder { Val = Word.BorderValues.Single, Color = theme.BorderColor, Size = 6U },
                 new Word.LeftBorder { Val = Word.BorderValues.Single, Color = theme.BorderColor, Size = 6U },
                 new Word.BottomBorder { Val = Word.BorderValues.Single, Color = theme.BorderColor, Size = 6U },
                 new Word.RightBorder { Val = Word.BorderValues.Single, Color = theme.BorderColor, Size = 6U },
                 new Word.InsideHorizontalBorder { Val = Word.BorderValues.Single, Color = theme.BorderColor, Size = 4U },
                 new Word.InsideVerticalBorder { Val = Word.BorderValues.Single, Color = theme.BorderColor, Size = 4U }),
-            new Word.TableCellMarginDefault(
-                new Word.TopMargin { Width = "95", Type = Word.TableWidthUnitValues.Dxa },
-                new Word.TableCellLeftMargin { Width = 140, Type = Word.TableWidthValues.Dxa },
-                new Word.BottomMargin { Width = "95", Type = Word.TableWidthUnitValues.Dxa },
-                new Word.TableCellRightMargin { Width = 140, Type = Word.TableWidthValues.Dxa }),
-            new Word.TableLayout { Type = Word.TableLayoutValues.Fixed });
+            TableLayout = new Word.TableLayout { Type = Word.TableLayoutValues.Fixed },
+            TableCellMarginDefault = new Word.TableCellMarginDefault
+            {
+                TopMargin = new Word.TopMargin { Width = "95", Type = Word.TableWidthUnitValues.Dxa },
+                TableCellLeftMargin = new Word.TableCellLeftMargin { Width = 140, Type = Word.TableWidthValues.Dxa },
+                BottomMargin = new Word.BottomMargin { Width = "95", Type = Word.TableWidthUnitValues.Dxa },
+                TableCellRightMargin = new Word.TableCellRightMargin { Width = 140, Type = Word.TableWidthValues.Dxa },
+            },
+        };
 
         var tbl = new Word.Table(
             tblPr,
@@ -542,19 +550,23 @@ internal static partial class DocxExporter
             _ => (ctx.Theme.AccentColor, "EFF6FF", ctx.Theme.PrimaryColor),
         };
 
-        var tblPr = new Word.TableProperties(
-            new Word.TableWidth { Width = ctx.ContentWidthTwips.ToString(CultureInfo.InvariantCulture), Type = Word.TableWidthUnitValues.Dxa },
-            new Word.TableBorders(
+        var tblPr = new Word.TableProperties
+        {
+            TableWidth = new Word.TableWidth { Width = ctx.ContentWidthTwips.ToString(CultureInfo.InvariantCulture), Type = Word.TableWidthUnitValues.Dxa },
+            TableBorders = new Word.TableBorders(
                 new Word.TopBorder { Val = Word.BorderValues.Single, Color = fill, Size = 4U },
                 new Word.LeftBorder { Val = Word.BorderValues.Single, Color = accent, Size = 24U },
                 new Word.BottomBorder { Val = Word.BorderValues.Single, Color = fill, Size = 4U },
                 new Word.RightBorder { Val = Word.BorderValues.Single, Color = fill, Size = 4U }),
-            new Word.TableCellMarginDefault(
-                new Word.TopMargin { Width = "130", Type = Word.TableWidthUnitValues.Dxa },
-                new Word.TableCellLeftMargin { Width = 200, Type = Word.TableWidthValues.Dxa },
-                new Word.BottomMargin { Width = "130", Type = Word.TableWidthUnitValues.Dxa },
-                new Word.TableCellRightMargin { Width = 180, Type = Word.TableWidthValues.Dxa }),
-            new Word.TableLayout { Type = Word.TableLayoutValues.Fixed });
+            TableLayout = new Word.TableLayout { Type = Word.TableLayoutValues.Fixed },
+            TableCellMarginDefault = new Word.TableCellMarginDefault
+            {
+                TopMargin = new Word.TopMargin { Width = "130", Type = Word.TableWidthUnitValues.Dxa },
+                TableCellLeftMargin = new Word.TableCellLeftMargin { Width = 200, Type = Word.TableWidthValues.Dxa },
+                BottomMargin = new Word.BottomMargin { Width = "130", Type = Word.TableWidthUnitValues.Dxa },
+                TableCellRightMargin = new Word.TableCellRightMargin { Width = 180, Type = Word.TableWidthValues.Dxa },
+            },
+        };
 
         var tc = new Word.TableCell(
             new Word.TableCellProperties(
@@ -590,19 +602,23 @@ internal static partial class DocxExporter
     private static void RenderCodeBlock(RenderContext ctx, DocxBlockSpec block)
     {
         var codeText = (block.Code ?? block.Text ?? "").Replace("\r\n", "\n", StringComparison.Ordinal).Replace('\r', '\n');
-        var tblPr = new Word.TableProperties(
-            new Word.TableWidth { Width = ctx.ContentWidthTwips.ToString(CultureInfo.InvariantCulture), Type = Word.TableWidthUnitValues.Dxa },
-            new Word.TableBorders(
+        var tblPr = new Word.TableProperties
+        {
+            TableWidth = new Word.TableWidth { Width = ctx.ContentWidthTwips.ToString(CultureInfo.InvariantCulture), Type = Word.TableWidthUnitValues.Dxa },
+            TableBorders = new Word.TableBorders(
                 new Word.TopBorder { Val = Word.BorderValues.Single, Color = ctx.Theme.BorderColor, Size = 4U },
                 new Word.LeftBorder { Val = Word.BorderValues.Single, Color = ctx.Theme.BorderColor, Size = 4U },
                 new Word.BottomBorder { Val = Word.BorderValues.Single, Color = ctx.Theme.BorderColor, Size = 4U },
                 new Word.RightBorder { Val = Word.BorderValues.Single, Color = ctx.Theme.BorderColor, Size = 4U }),
-            new Word.TableCellMarginDefault(
-                new Word.TopMargin { Width = "120", Type = Word.TableWidthUnitValues.Dxa },
-                new Word.TableCellLeftMargin { Width = 160, Type = Word.TableWidthValues.Dxa },
-                new Word.BottomMargin { Width = "120", Type = Word.TableWidthUnitValues.Dxa },
-                new Word.TableCellRightMargin { Width = 160, Type = Word.TableWidthValues.Dxa }),
-            new Word.TableLayout { Type = Word.TableLayoutValues.Fixed });
+            TableLayout = new Word.TableLayout { Type = Word.TableLayoutValues.Fixed },
+            TableCellMarginDefault = new Word.TableCellMarginDefault
+            {
+                TopMargin = new Word.TopMargin { Width = "120", Type = Word.TableWidthUnitValues.Dxa },
+                TableCellLeftMargin = new Word.TableCellLeftMargin { Width = 160, Type = Word.TableWidthValues.Dxa },
+                BottomMargin = new Word.BottomMargin { Width = "120", Type = Word.TableWidthUnitValues.Dxa },
+                TableCellRightMargin = new Word.TableCellRightMargin { Width = 160, Type = Word.TableWidthValues.Dxa },
+            },
+        };
 
         var tc = new Word.TableCell(
             new Word.TableCellProperties(
@@ -661,21 +677,25 @@ internal static partial class DocxExporter
         var slice = cards.Take(count).ToList();
         var colWidth = ctx.ContentWidthTwips / count;
 
-        var tblPr = new Word.TableProperties(
-            new Word.TableWidth { Width = (colWidth * count).ToString(CultureInfo.InvariantCulture), Type = Word.TableWidthUnitValues.Dxa },
-            new Word.TableBorders(
+        var tblPr = new Word.TableProperties
+        {
+            TableWidth = new Word.TableWidth { Width = (colWidth * count).ToString(CultureInfo.InvariantCulture), Type = Word.TableWidthUnitValues.Dxa },
+            TableBorders = new Word.TableBorders(
                 new Word.TopBorder { Val = Word.BorderValues.Single, Color = ctx.Theme.BorderColor, Size = 6U },
                 new Word.LeftBorder { Val = Word.BorderValues.Single, Color = ctx.Theme.BorderColor, Size = 6U },
                 new Word.BottomBorder { Val = Word.BorderValues.Single, Color = ctx.Theme.BorderColor, Size = 6U },
                 new Word.RightBorder { Val = Word.BorderValues.Single, Color = ctx.Theme.BorderColor, Size = 6U },
                 new Word.InsideHorizontalBorder { Val = Word.BorderValues.None },
                 new Word.InsideVerticalBorder { Val = Word.BorderValues.Single, Color = ctx.Theme.BorderColor, Size = 6U }),
-            new Word.TableCellMarginDefault(
-                new Word.TopMargin { Width = "140", Type = Word.TableWidthUnitValues.Dxa },
-                new Word.TableCellLeftMargin { Width = 160, Type = Word.TableWidthValues.Dxa },
-                new Word.BottomMargin { Width = "140", Type = Word.TableWidthUnitValues.Dxa },
-                new Word.TableCellRightMargin { Width = 160, Type = Word.TableWidthValues.Dxa }),
-            new Word.TableLayout { Type = Word.TableLayoutValues.Fixed });
+            TableLayout = new Word.TableLayout { Type = Word.TableLayoutValues.Fixed },
+            TableCellMarginDefault = new Word.TableCellMarginDefault
+            {
+                TopMargin = new Word.TopMargin { Width = "140", Type = Word.TableWidthUnitValues.Dxa },
+                TableCellLeftMargin = new Word.TableCellLeftMargin { Width = 160, Type = Word.TableWidthValues.Dxa },
+                BottomMargin = new Word.BottomMargin { Width = "140", Type = Word.TableWidthUnitValues.Dxa },
+                TableCellRightMargin = new Word.TableCellRightMargin { Width = 160, Type = Word.TableWidthValues.Dxa },
+            },
+        };
 
         var grid = new Word.TableGrid(
             Enumerable.Range(0, count).Select(_ => new Word.GridColumn { Width = colWidth.ToString(CultureInfo.InvariantCulture) }));
@@ -736,21 +756,25 @@ internal static partial class DocxExporter
     private static void RenderSignatureBlock(RenderContext ctx, DocxBlockSpec block)
     {
         var colW = ctx.ContentWidthTwips / 2;
-        var tblPr = new Word.TableProperties(
-            new Word.TableWidth { Width = (colW * 2).ToString(CultureInfo.InvariantCulture), Type = Word.TableWidthUnitValues.Dxa },
-            new Word.TableBorders(
+        var tblPr = new Word.TableProperties
+        {
+            TableWidth = new Word.TableWidth { Width = (colW * 2).ToString(CultureInfo.InvariantCulture), Type = Word.TableWidthUnitValues.Dxa },
+            TableBorders = new Word.TableBorders(
                 new Word.TopBorder { Val = Word.BorderValues.None },
                 new Word.LeftBorder { Val = Word.BorderValues.None },
                 new Word.BottomBorder { Val = Word.BorderValues.None },
                 new Word.RightBorder { Val = Word.BorderValues.None },
                 new Word.InsideHorizontalBorder { Val = Word.BorderValues.None },
                 new Word.InsideVerticalBorder { Val = Word.BorderValues.None }),
-            new Word.TableCellMarginDefault(
-                new Word.TopMargin { Width = "200", Type = Word.TableWidthUnitValues.Dxa },
-                new Word.TableCellLeftMargin { Width = 120, Type = Word.TableWidthValues.Dxa },
-                new Word.BottomMargin { Width = "120", Type = Word.TableWidthUnitValues.Dxa },
-                new Word.TableCellRightMargin { Width = 240, Type = Word.TableWidthValues.Dxa }),
-            new Word.TableLayout { Type = Word.TableLayoutValues.Fixed });
+            TableLayout = new Word.TableLayout { Type = Word.TableLayoutValues.Fixed },
+            TableCellMarginDefault = new Word.TableCellMarginDefault
+            {
+                TopMargin = new Word.TopMargin { Width = "200", Type = Word.TableWidthUnitValues.Dxa },
+                TableCellLeftMargin = new Word.TableCellLeftMargin { Width = 120, Type = Word.TableWidthValues.Dxa },
+                BottomMargin = new Word.BottomMargin { Width = "120", Type = Word.TableWidthUnitValues.Dxa },
+                TableCellRightMargin = new Word.TableCellRightMargin { Width = 240, Type = Word.TableWidthValues.Dxa },
+            },
+        };
 
         Word.TableCell MakePartyCell(string party, string? dateText)
         {

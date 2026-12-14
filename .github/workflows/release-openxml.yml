@@ -7,9 +7,9 @@ on:
   workflow_dispatch:
     inputs:
       tag:
-        description: "Release tag to publish (e.g. openxml-v1.0.0)"
+        description: "Release tag to publish (e.g. openxml-v1.0.1)"
         required: false
-        default: "openxml-v1.0.0"
+        default: "openxml-v1.0.1"
 
 permissions:
   contents: write
@@ -118,7 +118,7 @@ jobs:
         run: |
           TAG="${GITHUB_REF_NAME}"
           if [[ "${TAG}" != openxml-v* ]]; then
-            TAG="${{ inputs.tag || 'openxml-v1.0.0' }}"
+            TAG="${{ inputs.tag || 'openxml-v1.0.1' }}"
           fi
           if gh release view "${TAG}" >/dev/null 2>&1; then
             gh release upload "${TAG}" release-assets/* --clobber

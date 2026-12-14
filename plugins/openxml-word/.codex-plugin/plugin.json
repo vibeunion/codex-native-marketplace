@@ -1,6 +1,6 @@
 {
   "name": "openxml-word",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Zero-dependency .NET 10 NativeAOT OpenXML engine for publication-grade Word (.docx) generation, corporate template filling, sanitization, and ECMA-376 validation.",
   "homepage": "https://github.com/vibeunion/codex-native-marketplace",
   "repository": "https://github.com/vibeunion/codex-native-marketplace",

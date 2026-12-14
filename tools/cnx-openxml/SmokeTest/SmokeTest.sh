@@ -1,5 +1,5 @@
-#!/usr/bin/env sh
-set -eu
+#!/usr/bin/env bash
+set -euo pipefail
 
 BIN_PATH="${1:?usage: SmokeTest.sh <path-to-cnx-openxml-binary>}"
 RAW_WORK_DIR="$(mktemp -d "${TMPDIR:-/tmp}/cnx-openxml-smoke.XXXXXX")"
@@ -48,7 +48,7 @@ cat > "${WORK_DIR}/report-spec.json" <<EOF
     },
     {
       "type": "paragraph",
-      "text": "本报告由 **cnx-openxml** 原生生成，支持行内 `代码高亮`、*斜体强调*、~~废弃标记~~以及真实超链接 [Codex Native 仓库](https://github.com/vibeunion/codex-native)。"
+      "text": "本报告由 **cnx-openxml** 原生生成，支持行内 \`代码高亮\`、*斜体强调*、~~废弃标记~~以及真实超链接 [Codex Native 仓库](https://github.com/vibeunion/codex-native)。"
     },
     {
       "type": "callout",
@@ -172,18 +172,17 @@ EOF
 
 echo "[4/5] Testing MCP stdio JSON-RPC initialize, tools/list, and tools/call..."
 MCP_OUT_DOCX="${WORK_DIR}/mcp-created.docx"
-MCP_RESPONSES="$(
-  printf '%s\n%s\n%s\n%s\n' \
-    '{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2024-11-05","capabilities":{},"clientInfo":{"name":"smoke","version":"1.0"}}}' \
-    '{"jsonrpc":"2.0","method":"notifications/initialized","params":{}}' \
-    '{"jsonrpc":"2.0","id":2,"method":"tools/list","params":{}}' \
-    "{\"jsonrpc\":\"2.0\",\"id\":3,\"method\":\"tools/call\",\"params\":{\"name\":\"docx_create\",\"arguments\":{\"output_path\":\"${MCP_OUT_DOCX}\",\"theme\":\"academic-clean\",\"title\":\"MCP 学术三线表测试\",\"markdown\":\"# 摘要\\n\\n本文验证 **MCP Stdio** 原生三线表生成。\\n\\n| 模型 | 准确率 | 延迟 |\\n| :--- | :---: | ---: |\\n| NativeAOT | 99.8% | 11ms |\"}}}" \
-  | "${BIN_PATH}" mcp
-)"
+cat > "${WORK_DIR}/mcp-requests.jsonl" <<EOF
+{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2024-11-05","capabilities":{},"clientInfo":{"name":"smoke","version":"1.0"}}}
+{"jsonrpc":"2.0","method":"notifications/initialized","params":{}}
+{"jsonrpc":"2.0","id":2,"method":"tools/list","params":{}}
+{"jsonrpc":"2.0","id":3,"method":"tools/call","params":{"name":"docx_create","arguments":{"output_path":"${MCP_OUT_DOCX}","theme":"academic-clean","title":"MCP 学术三线表测试","markdown":"# 摘要\n\n本文验证 **MCP Stdio** 原生三线表生成。\n\n| 模型 | 准确率 | 延迟 |\n| :--- | :---: | ---: |\n| NativeAOT | 99.8% | 11ms |"}}}
+EOF
 
-printf '%s\n' "${MCP_RESPONSES}" | grep -q '"serverInfo":{"name":"cnx-openxml"'
-printf '%s\n' "${MCP_RESPONSES}" | grep -q '"name":"docx_create"'
-printf '%s\n' "${MCP_RESPONSES}" | grep -q '"isError":false'
+MCP_RESPONSES="$("${BIN_PATH}" mcp < "${WORK_DIR}/mcp-requests.jsonl")"
+printf '%s\n' "${MCP_RESPONSES}" | grep -q '"serverInfo":{"name":"cnx-openxml"' || { echo "MCP initialize check failed: ${MCP_RESPONSES}" >&2; exit 1; }
+printf '%s\n' "${MCP_RESPONSES}" | grep -q '"name":"docx_create"' || { echo "MCP tools/list check failed: ${MCP_RESPONSES}" >&2; exit 1; }
+printf '%s\n' "${MCP_RESPONSES}" | grep -q '"isError":false' || { echo "MCP tools/call check failed: ${MCP_RESPONSES}" >&2; exit 1; }
 "${BIN_PATH}" validate --input "${MCP_OUT_DOCX}"
 
 echo "[5/5] All CLI + OpenXmlValidator + MCP stdio smoke checks PASSED."

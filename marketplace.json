@@ -2,7 +2,7 @@
   "description": "Curated bilingual skills, MCP presets, plugins, subagents, and prompt templates for Codex Native.",
   "description_en": "Curated bilingual skills, MCP presets, plugins, subagents, and prompt templates for Codex Native.",
   "description_zh": "为 Codex Native 精选的双语技能、MCP 预设、插件、子代理与斜杠命令模板仓库。",
-  "generated_at": "2026-12-13T15:19:04Z",
+  "generated_at": "2026-12-14T01:26:02Z",
   "items": [
     {
       "author": "codex-native",
@@ -290,7 +290,7 @@
         "mcp",
         "plugin"
       ],
-      "version": "1.0.0"
+      "version": "1.0.1"
     },
     {
       "author": "codex-native",
